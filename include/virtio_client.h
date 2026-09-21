@@ -645,6 +645,10 @@ private:
             p.sector /= sps;
             p.num_sectors /= sps;
 
+            // An empty range is not a meaningful request.
+            if (p.num_sectors == 0)
+              return -L4_EIO;
+
             // Check bounds
             if (p.num_sectors > sectors)
               return -L4_EIO;
